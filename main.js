@@ -254,6 +254,7 @@ function removeFromCart(cart, products, item) {
   }
 
   updateProducts();
+  updateCart(cart, products, codes);
 }
 
 function showFilters(products) {
@@ -342,10 +343,16 @@ function updateCart(cart, products, codes) {
     const product = findItemFromString(products, item);
 
     const itemElement = document.createElement("li");
-    itemElement.textContent = `${item} x${String(quantity)} $${String(product.price * quantity)}`;
+    itemElement.innerHTML = `${item} x${String(quantity)} $${String(product.price * quantity)}<button data-item ="${item}">Remove From Cart</button>`;
     document
       .getElementById("cart-products")
       .insertAdjacentElement("afterbegin", itemElement);
+
+    itemElement
+      .querySelector("button")
+      .addEventListener("click", function (event) {
+        removeFromCart(cart, products, event.target.getAttribute("data-item"));
+      });
 
     console.log(item + " x" + String(quantity) + " $" + String(product.price));
 
