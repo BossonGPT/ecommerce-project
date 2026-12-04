@@ -251,10 +251,16 @@ head,body,*{
     height: 85%;
 }
 
-#cart li{
+#cart li{ 
+    display: flex;
     font-size: 1.5rem;
     list-style: none;
     margin-left: 1rem;
+}
+
+#cart button{
+    margin-left: auto;
+    margin-right: 1rem;
 }
 
 #cart h3{
